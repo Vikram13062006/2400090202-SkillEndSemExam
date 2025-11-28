@@ -27,9 +27,7 @@ Filter by subject:
     <tr><td>Diana</td><td>Math</td><td>92</td></tr>
   </tbody>
 </table>
-
 <script>
-// Sort columns
 function sortTable(col) {
   const table = document.getElementById("marksTable");
   let rows = Array.from(table.rows).slice(1);
@@ -37,7 +35,6 @@ function sortTable(col) {
   rows.forEach(r => table.tBodies[0].appendChild(r));
 }
 
-// Filter by subject
 function filterTable() {
   let filter = document.getElementById("filter").value;
   document.querySelectorAll("#marksTable tbody tr").forEach(row => {
@@ -45,6 +42,5 @@ function filterTable() {
   });
 }
 </script>
-
 </body>
 </html>
