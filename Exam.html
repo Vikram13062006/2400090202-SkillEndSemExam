@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h3>Student Marks</h3>
+
+Filter by subject:
+<select id="filter" onchange="filterTable()">
+  <option value="">All</option>
+  <option value="Math">Math</option>
+  <option value="Science">Science</option>
+  <option value="English">English</option>
+</select>
+
+<table border="1" id="marksTable">
+  <thead>
+    <tr>
+      <th onclick="sortTable(0)">Name ▲</th>
+      <th onclick="sortTable(1)">Subject ▲</th>
+      <th onclick="sortTable(2)">Marks ▲</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Alice</td><td>Math</td><td>85</td></tr>
+    <tr><td>Bob</td><td>Science</td><td>90</td></tr>
+    <tr><td>Chris</td><td>English</td><td>78</td></tr>
+    <tr><td>Diana</td><td>Math</td><td>92</td></tr>
+  </tbody>
+</table>
+
+<script>
+// Sort columns
+function sortTable(col) {
+  const table = document.getElementById("marksTable");
+  let rows = Array.from(table.rows).slice(1);
+  rows.sort((a,b)=> a.cells[col].innerText.localeCompare(b.cells[col].innerText));
+  rows.forEach(r => table.tBodies[0].appendChild(r));
+}
+
+// Filter by subject
+function filterTable() {
+  let filter = document.getElementById("filter").value;
+  document.querySelectorAll("#marksTable tbody tr").forEach(row => {
+    row.style.display = !filter || row.cells[1].innerText === filter ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
